@@ -55,7 +55,7 @@
   transition: border-color 0.3s;
 }
 
-.theme:hover { border-color: var(--ink); }
+.theme[data-aim] { border-color: var(--ink); }
 
 .themeDot {
   width: 12px;
@@ -150,7 +150,7 @@
   transition: transform 0.5s var(--ease);
 }
 
-.menuItem:hover::after {
+.menuItem[data-aim]::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -178,7 +178,7 @@
 }
 
 .bottomLinks a { transition: color 0.3s; }
-.bottomLinks a:hover { color: var(--ink); }
+.bottomLinks a[data-aim] { color: var(--ink); }
 
 @media (max-width: 720px) {
   .stage { padding: 20px 16px; }

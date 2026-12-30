@@ -1,0 +1,88 @@
+.reticle {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  contain: strict;   /* its constant changes never re-lay out the page */
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.reticle[data-on] { opacity: 1; }
+
+/* Four crosshair bars, each running from the brackets to off-screen */
+.barX, .barY {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--line-strong);
+  will-change: transform;
+}
+
+.barX { width: 100vw; height: 1px; }
+.barY { width: 1px; height: 100vh; }
+
+/* Brackets. The halo keeps them legible over images */
+.left, .right {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  border: 1.5px solid var(--ink);
+  filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg));
+  transition: border-color 0.25s;
+  will-change: transform, height;
+}
+
+.left { border-right: 0; }
+.right { border-left: 0; }
+
+.plus {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg));
+  will-change: transform;
+}
+
+.plus::before, .plus::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  transition: transform 0.35s var(--ease);
+}
+
+.plus::before { left: 0; top: 5px; width: 11px; height: 1px; }
+.plus::after { left: 5px; top: 0; width: 1px; height: 11px; }
+
+/* Framing something clickable */
+.reticle[data-target] .left,
+.reticle[data-target] .right { border-color: var(--accent); }
+
+.reticle[data-target] .plus::before,
+.reticle[data-target] .plus::after { transform: scale(0.64); }
+
+.lat, .lon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  contain: layout style;
+  color: var(--muted);
+  will-change: transform;
+}
+
+.lat {
+  left: 8px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.lon { top: 8px; }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Field from './components/Field'
 import Intro from './components/Intro'
 import Panel from './components/Panel'
+import Reticle from './components/Reticle'
 import { TABS, type Tab } from './data'
 
 type Theme = 'light' | 'dark'
@@ -58,6 +59,7 @@ function App() {
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       />
       <Panel open={open} tab={tab} onTab={show} onClose={close} />
+      <Reticle />
     </>
   )
 }

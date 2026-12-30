@@ -17,14 +17,44 @@ const hash = (x: number, y: number, z: number) =>
 const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10)
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
-export function noise3(x: number, y: number, z: number): number {
-    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z)
-    const u = fade(x - xi), v = fade(y - yi), w = fade(z - zi)
+// Adds amp * noise(x + offX, y + offY, z) to every point of a cols x rows grid
+// whose points are `step` apart in noise space. Neighbouring points share the
+// same few lattice values, so those are blended once per frame and once per row
+// instead of from scratch at every point.
+let lattice = new Float32Array(0)
 
-    const x00 = lerp(hash(xi, yi, zi), hash(xi + 1, yi, zi), u)
-    const x10 = lerp(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), u)
-    const x01 = lerp(hash(xi, yi, zi + 1), hash(xi + 1, yi, zi + 1), u)
-    const x11 = lerp(hash(xi, yi + 1, zi + 1), hash(xi + 1, yi + 1, zi + 1), u)
+export function addNoise(
+    out: Float32Array, cols: number, rows: number, step: number,
+    offX: number, offY: number, z: number, amp: number,
+) {
+    const zi = Math.floor(z), w = fade(z - zi)
+    const x0 = Math.floor(offX)
+    const latticeCols = Math.floor((cols - 1) * step + offX) - x0 + 2
+    if (lattice.length < latticeCols * 2) lattice = new Float32Array(latticeCols * 2)
+    const top = lattice.subarray(0, latticeCols), bottom = lattice.subarray(latticeCols, latticeCols * 2)
+    let loaded = NaN
 
-    return lerp(lerp(x00, x10, v), lerp(x01, x11, v), w)
+    for (let j = 0; j < rows; j++) {
+        const y = j * step + offY
+        const yi = Math.floor(y), v = fade(y - yi)
+        if (yi !== loaded) {
+            for (let i = 0; i < latticeCols; i++) {
+                top[i] = lerp(hash(x0 + i, yi, zi), hash(x0 + i, yi, zi + 1), w)
+                bottom[i] = lerp(hash(x0 + i, yi + 1, zi), hash(x0 + i, yi + 1, zi + 1), w)
+            }
+            loaded = yi
+        }
+
+        let cell = -1, left = 0, right = 0
+        for (let i = 0, o = j * cols; i < cols; i++, o++) {
+            const x = i * step + offX - x0
+            const xi = Math.floor(x)
+            if (xi !== cell) {
+                left = lerp(top[xi], bottom[xi], v)
+                right = lerp(top[xi + 1], bottom[xi + 1], v)
+                cell = xi
+            }
+            out[o] += amp * lerp(left, right, fade(x - xi))
+        }
+    }
 }

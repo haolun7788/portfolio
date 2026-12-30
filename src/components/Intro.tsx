@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { links, projects, type Tab } from '../data'
+import { links, place, projects, type Tab } from '../data'
 import styles from './Intro.module.css'
 
 interface IntroProps {
@@ -9,9 +9,9 @@ interface IntroProps {
     onToggleTheme: () => void
 }
 
-const vancouverTime = () =>
+const localTime = () =>
     new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'America/Vancouver', hour: '2-digit', minute: '2-digit', hour12: false,
+        timeZone: place.timeZone, hour: '2-digit', minute: '2-digit', hour12: false,
     }).format(new Date())
 
 const MENU: { tab: Tab, label: string, count?: number }[] = [
@@ -23,10 +23,10 @@ const MENU: { tab: Tab, label: string, count?: number }[] = [
 const delay = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
 
 export default function Intro({ open, onOpen, theme, onToggleTheme }: IntroProps) {
-    const [time, setTime] = useState(vancouverTime)
+    const [time, setTime] = useState(localTime)
 
     useEffect(() => {
-        const id = setInterval(() => setTime(vancouverTime()), 15000)
+        const id = setInterval(() => setTime(localTime()), 15000)
         return () => clearInterval(id)
     }, [])
 
@@ -35,7 +35,7 @@ export default function Intro({ open, onOpen, theme, onToggleTheme }: IntroProps
             <header className={styles.top}>
                 <span className={styles.reveal} style={delay(0.2)}>HL / Portfolio</span>
                 <div className={`${styles.topRight} ${styles.reveal}`} style={delay(0.3)}>
-                    <span>Vancouver {time}</span>
+                    <span>{place.city} {time}</span>
                     <button
                         className={styles.theme}
                         onClick={onToggleTheme}
@@ -76,7 +76,7 @@ export default function Intro({ open, onOpen, theme, onToggleTheme }: IntroProps
             </section>
 
             <footer className={`${styles.bottom} ${styles.reveal}`} style={delay(2.3)}>
-                <span>49.2606° N, 123.2460° W</span>
+                <span>{place.lat.toFixed(4)}° N, {place.lon.toFixed(4)}° W</span>
                 <span className={styles.bottomLinks}>
                     <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                     <a href={links.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a>

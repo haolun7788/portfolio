@@ -79,6 +79,9 @@ a {
   border-radius: 2px;
 }
 
+/* The reticle replaces the cursor once it has been moved */
+:root[data-reticle], :root[data-reticle] * { cursor: none !important; }
+
 #root {
   position: relative;
   z-index: 1;

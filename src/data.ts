@@ -21,6 +21,14 @@ export interface Project {
     media?: Media
 }
 
+// Where I am now: shown in the header and footer, and the centre of the reticle's map
+export const place = {
+    city: "Ottawa",
+    timeZone: "America/Toronto",
+    lat: 45.4248,   // Parliament Hill, degrees north
+    lon: 75.6999,   // degrees west
+}
+
 export const projects: Project[] = [
     {
         title: "actually",
@@ -56,18 +64,6 @@ export const projects: Project[] = [
             src: "/media/AmazonRobotics.mp4",
             alt: "A video of our algorithm working on a warehouse map, showing the drive units moving along the optimal paths.",
             kind: "video",
-        }
-    },
-    {
-        title: "Brezi",
-        date: "Apr 2026",
-        stack: ["TypeScript", "React Native", "Expo", "PostgreSQL"],
-        desc: "An app that promotes mental wellness by encouraging users to take time to enjoy life in the moment. Built with React Native with Expo and a Supabase database in PostgreSQL.",
-        link: "mailto:haolun7788@gmail.com?subject=Brezi%20access",
-        onRequest: true,
-        media: {
-            src: "/media/Brezi.png",
-            alt: "Three Brezi screens: the welcome screen, the home screen with today's missions and score, and a profile.",
         }
     },
     {
